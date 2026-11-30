@@ -1,0 +1,358 @@
+---
+import Button from '../core/Button.astro';
+import { gymData } from '../../data/gymData';
+
+const headlineWords = [
+  { text: 'Forge', accent: false },
+  { text: 'your', accent: false },
+  { text: 'strongest', accent: true },
+  { text: 'self', accent: true },
+  { text: 'at', accent: false },
+  { text: 'Utkal', accent: false },
+  { text: 'Fitness', accent: true },
+];
+
+const statsStrip = [
+  { value: '1,500+', target: 1500, prefix: '', suffix: '+', decimals: 0, label: 'Members', sub: 'Active lifters' },
+  { value: '4.9 ★', target: 4.9, prefix: '', suffix: ' ★', decimals: 1, label: 'Rating', sub: '650+ reviews' },
+  { value: '25+', target: 25, prefix: '', suffix: '+', decimals: 0, label: 'Coaches', sub: 'CSCS & ACE certified' },
+  { value: '₹2,000', target: 2000, prefix: '₹', suffix: '', decimals: 0, label: 'Student Plan', sub: 'Valid student ID' },
+];
+---
+
+<section
+  id="hero"
+  class="relative min-h-[100svh] flex flex-col justify-between overflow-clip border-b border-border bg-bg pt-28 sm:pt-32 lg:pt-36 pb-8 sm:pb-10"
+  aria-label="Hero Introduction"
+>
+  <!-- L0: Background Photo Layer (Real WebP Image, high priority, eager loading) -->
+  <div class="hero-l0 absolute inset-0 z-0 overflow-hidden pointer-events-none">
+    <img
+      src="/image-herogym-clean.webp"
+      alt="Utkal Fitness Club high-performance gym floor in Acharya Vihar, Bhubaneswar"
+      width="1376"
+      height="768"
+      fetchpriority="high"
+      loading="eager"
+      decoding="async"
+      class="w-full h-full object-cover object-center scale-100"
+    />
+    <!-- Deep contrast overlays ensuring WCAG 2.2 AA text contrast -->
+    <div class="absolute inset-0 bg-gradient-to-t from-bg via-bg/75 to-bg/50"></div>
+    <div class="absolute inset-0 bg-bg/40 backdrop-blur-[1px]"></div>
+  </div>
+
+  <!-- L1: Ambient Volumetric Lighting (Crimson Glow Orb + Faint Diagonal Beams) -->
+  <div class="hero-l1 absolute inset-0 z-1 pointer-events-none overflow-hidden">
+    <!-- Crimson Glow Orb -->
+    <div
+      class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[450px] bg-accent/25 blur-[160px] rounded-full"
+    ></div>
+
+    <!-- Faint Diagonal Light Beams -->
+    <div
+      class="absolute inset-0 opacity-[0.14] pointer-events-none"
+      style="background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255, 30, 45, 0.08) 40px, rgba(255, 30, 45, 0.08) 80px);"
+    ></div>
+
+    <div
+      class="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(ellipse_at_top,_var(--color-accent)_0%,transparent_70%)]"
+    ></div>
+  </div>
+
+  <!-- L2: Foreground Content Layer -->
+  <div class="hero-l2 relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col justify-between flex-1">
+    <!-- Top Spacer / Badge Container -->
+    <div class="text-center pt-2 sm:pt-4">
+      <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-card/85 backdrop-blur-md border border-border shadow-inner">
+        <span class="w-2 h-2 rounded-full bg-accent animate-ping" aria-hidden="true"></span>
+        <span class="text-xs uppercase font-mono font-medium tracking-wider text-titanium">
+          Top-rated gym in Acharya Vihar, 4.9 stars (VERIFY)
+        </span>
+      </div>
+    </div>
+
+    <!-- Core Center Content: Masked H1, Landmark Subtitle, CTAs -->
+    <div class="text-center my-auto py-6 sm:py-8 max-w-5xl mx-auto">
+      <!-- Real Text H1 with Masked Word-by-Word Entrance -->
+      <h1 class="font-black font-headline tracking-tighter uppercase leading-[0.95] text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-white mb-6">
+        {
+          headlineWords.map((item, idx) => (
+            <span class="inline-block overflow-hidden align-top mr-[0.25em] last:mr-0">
+              <span
+                class={`hero-word inline-block ${
+                  item.accent
+                    ? 'text-transparent bg-clip-text bg-gradient-to-r from-[#FF1E2D] via-[#E51924] to-[#C4121D]'
+                    : 'text-white'
+                }`}
+                style={`--word-index: ${idx};`}
+              >
+                {item.text}
+              </span>
+            </span>
+          ))
+        }
+      </h1>
+
+      <!-- Landmark Line -->
+      <p class="text-base sm:text-lg md:text-xl font-headline font-semibold uppercase tracking-wider text-titanium mb-8">
+        Opposite Central Honda, Acharya Vihar, Bhubaneswar
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-8">
+        <button
+          type="button"
+          data-open-modal="lead-modal"
+          class="w-full sm:w-auto inline-flex items-center justify-center font-headline font-bold uppercase tracking-tight transition-all duration-200 px-8 py-4 text-base rounded-md bg-gradient-to-r from-[#E51924] to-[#C4121D] text-white hover:from-[#FF1E2D] hover:to-[#D81320] shadow-xl shadow-accent/25 active:translate-y-0.5 focus-visible:outline-accent cursor-pointer"
+        >
+          Claim 1-Day Free Trial
+        </button>
+
+        <Button href="#amenities" size="lg" variant="secondary" class="w-full sm:w-auto">
+          Explore Workout Zones
+        </Button>
+      </div>
+    </div>
+
+    <!-- Bottom: Glassmorphic Stats Strip with Immediate Auto-Count -->
+    <div class="w-full max-w-4xl mx-auto relative group">
+      <!-- Ambient Backlight for Frosted Glass Refraction -->
+      <div
+        class="absolute -inset-1 bg-gradient-to-r from-accent/25 via-white/10 to-accent/25 rounded-2xl blur-xl opacity-60 group-hover:opacity-90 transition-opacity duration-500 pointer-events-none"
+        aria-hidden="true"
+      ></div>
+
+      <div class="glass-strip relative p-5 sm:p-6 transition-all duration-300 rounded-2xl overflow-hidden">
+        <!-- Top Specular Rim Reflection Highlight -->
+        <div class="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent pointer-events-none" aria-hidden="true"></div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10 text-center relative z-10">
+          {
+            statsStrip.map((stat, idx) => (
+              <div class={`px-3 py-2 rounded-xl transition-all duration-200 hover:bg-white/[0.05] ${idx > 0 ? 'pt-3 sm:pt-2' : ''}`}>
+                <div
+                  class="stat-counter font-mono font-bold text-2xl sm:text-3xl tracking-tight text-white mb-0.5 tabular-nums drop-shadow-[0_2px_12px_rgba(255,255,255,0.18)]"
+                  data-stat-counter
+                  data-target={stat.target}
+                  data-prefix={stat.prefix}
+                  data-suffix={stat.suffix}
+                  data-decimals={stat.decimals}
+                >
+                  <span class="counter-val tabular-nums">0</span>
+                </div>
+                <div class="font-headline font-bold text-xs uppercase tracking-wider text-titanium">
+                  {stat.label}
+                </div>
+                <div class="text-[11px] text-muted font-mono mt-0.5">
+                  {stat.sub}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Premium Enhanced Glassmorphism Strip */
+  .glass-strip {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(22, 22, 28, 0.6) 45%,
+      rgba(10, 10, 14, 0.8) 100%
+    );
+    backdrop-filter: blur(28px) saturate(210%);
+    -webkit-backdrop-filter: blur(28px) saturate(210%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: 1px solid rgba(255, 255, 255, 0.32);
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 
+      0 28px 64px -12px rgba(0, 0, 0, 0.8),
+      0 0 45px rgba(229, 25, 36, 0.14),
+      inset 0 1px 2px rgba(255, 255, 255, 0.28),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.5);
+    border-radius: 1.25rem;
+  }
+
+  .glass-strip:hover {
+    border-color: rgba(255, 30, 45, 0.38);
+    border-top-color: rgba(255, 255, 255, 0.48);
+    box-shadow: 
+      0 34px 75px -12px rgba(0, 0, 0, 0.9),
+      0 0 55px rgba(255, 30, 45, 0.25),
+      inset 0 1px 2px rgba(255, 255, 255, 0.38),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Masked Word-by-Word Entrance Animation */
+  .hero-word {
+    transform: translateY(110%);
+    animation: wordEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--word-index, 0) * 60ms + 100ms);
+    will-change: transform;
+  }
+
+  @keyframes wordEntrance {
+    from {
+      transform: translateY(110%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  .hero-l0,
+  .hero-l1,
+  .hero-l2 {
+    will-change: transform, opacity;
+  }
+
+  /* Scroll Parallax via CSS animation-timeline: view() when JS motion is not yet active */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      :global(html:not(.js-motion-active)) .hero-l0 {
+        animation: l0-parallax linear forwards;
+        animation-timeline: view();
+        animation-range: exit 0% exit 100%;
+        transform-origin: center top;
+      }
+
+      :global(html:not(.js-motion-active)) .hero-l1 {
+        animation: l1-parallax linear forwards;
+        animation-timeline: view();
+        animation-range: exit 0% exit 100%;
+      }
+
+      :global(html:not(.js-motion-active)) .hero-l2 {
+        animation: l2-parallax linear forwards;
+        animation-timeline: view();
+        animation-range: exit 0% exit 100%;
+      }
+
+      @keyframes l0-parallax {
+        to {
+          transform: scale(1.18) translateY(12%);
+          opacity: 0.6;
+        }
+      }
+
+      @keyframes l1-parallax {
+        to {
+          transform: translateY(-18%);
+        }
+      }
+
+      @keyframes l2-parallax {
+        0% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+        60% {
+          transform: translateY(-4.8%);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-8%);
+          opacity: 0;
+        }
+      }
+    }
+  }
+
+  /* Prefers Reduced Motion & Fallback: Look completely finished with all animation off */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-word {
+      transform: none !important;
+      animation: none !important;
+    }
+
+    .hero-l0,
+    .hero-l1,
+    .hero-l2 {
+      animation: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+  }
+</style>
+
+<script>
+  function runHeroStatsCountUp() {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const counters = document.querySelectorAll<HTMLElement>('.glass-strip [data-stat-counter]');
+    if (!counters.length) return;
+
+    if (prefersReducedMotion) {
+      counters.forEach((el) => {
+        const target = parseFloat(el.getAttribute('data-target') || '0');
+        const prefix = el.getAttribute('data-prefix') || '';
+        const suffix = el.getAttribute('data-suffix') || '';
+        const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+        const valSpan = el.querySelector<HTMLElement>('.counter-val') || el;
+        const formatted = decimals > 0 ? target.toFixed(decimals) : Math.round(target).toLocaleString('en-IN');
+        valSpan.textContent = `${prefix}${formatted}${suffix}`;
+        el.setAttribute('data-counted', 'true');
+      });
+      return;
+    }
+
+    // Initialize all to zero
+    counters.forEach((el) => {
+      const prefix = el.getAttribute('data-prefix') || '';
+      const suffix = el.getAttribute('data-suffix') || '';
+      const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      const valSpan = el.querySelector<HTMLElement>('.counter-val') || el;
+      valSpan.textContent = `${prefix}${decimals > 0 ? (0).toFixed(decimals) : '0'}${suffix}`;
+    });
+
+    const duration = 1600; // 1.6s smooth count-up
+    let startTime: number | null = null;
+
+    function step(now: number) {
+      if (!startTime) startTime = now;
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      // easeOutExpo easing
+      const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+
+      counters.forEach((el) => {
+        const target = parseFloat(el.getAttribute('data-target') || '0');
+        const prefix = el.getAttribute('data-prefix') || '';
+        const suffix = el.getAttribute('data-suffix') || '';
+        const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+        const valSpan = el.querySelector<HTMLElement>('.counter-val') || el;
+
+        const currentVal = target * ease;
+        const formatted =
+          decimals > 0
+            ? currentVal.toFixed(decimals)
+            : Math.round(currentVal).toLocaleString('en-IN');
+
+        valSpan.textContent = `${prefix}${formatted}${suffix}`;
+      });
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        counters.forEach((el) => el.setAttribute('data-counted', 'true'));
+      }
+    }
+
+    // Trigger count-up shortly after first paint so the starting at zero is clear
+    setTimeout(() => {
+      requestAnimationFrame(step);
+    }, 120);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', runHeroStatsCountUp, { once: true });
+  } else {
+    runHeroStatsCountUp();
+  }
+
+  document.addEventListener('astro:page-load', runHeroStatsCountUp);
+</script>

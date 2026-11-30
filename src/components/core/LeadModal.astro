@@ -1,0 +1,153 @@
+---
+import Button from './Button.astro';
+---
+
+<dialog
+  id="lead-modal"
+  class="backdrop:bg-black/75 backdrop:backdrop-blur-sm bg-transparent p-4 sm:p-6 w-full max-w-lg m-auto rounded-2xl border-0 shadow-2xl z-50 text-white"
+  aria-labelledby="lead-modal-title"
+>
+  <div class="card-surface p-6 sm:p-8 rounded-xl relative overflow-hidden shadow-2xl border border-border">
+    <!-- Ambient Accent Glow -->
+    <div class="absolute -top-16 -right-16 w-36 h-36 bg-accent/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Close Button -->
+    <button
+      type="button"
+      id="close-lead-modal"
+      class="absolute top-4 right-4 text-muted hover:text-white p-2 rounded-md hover:bg-bg/60 transition-colors focus-visible:outline-accent"
+      aria-label="Close dialog"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <div class="mb-6">
+      <span class="text-xs font-mono uppercase tracking-wider text-accent font-semibold block mb-1">
+        Free 1-Day Trial Pass
+      </span>
+      <h3 id="lead-modal-title" class="font-headline font-bold text-2xl uppercase tracking-tight text-white">
+        Claim Your Gym Pass
+      </h3>
+      <p class="text-xs text-muted mt-1 leading-relaxed">
+        Experience our calibrated Olympic platforms and biomechanical machines at Acharya Vihar. No payment required.
+      </p>
+    </div>
+
+    <!-- Quick Form -->
+    <form
+      id="lead-form"
+      class="space-y-4"
+      onsubmit="event.preventDefault(); alert('Trial pass reserved! Our front desk (+91 73811 31212) will confirm your session slot shortly.'); document.getElementById('lead-modal').close();"
+    >
+      <div>
+        <label for="lead-name" class="block text-xs font-mono uppercase text-muted mb-1">
+          Full Name
+        </label>
+        <input
+          type="text"
+          id="lead-name"
+          name="name"
+          required
+          placeholder="e.g. Subrat Mohapatra"
+          class="w-full px-3.5 py-2.5 rounded-md bg-bg border border-border text-sm text-white placeholder-muted/60 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body"
+        />
+      </div>
+
+      <div>
+        <label for="lead-phone" class="block text-xs font-mono uppercase text-muted mb-1">
+          Phone Number
+        </label>
+        <input
+          type="tel"
+          id="lead-phone"
+          name="phone"
+          required
+          placeholder="+91 98765 43210"
+          pattern="[0-9+ -]{10,15}"
+          class="w-full px-3.5 py-2.5 rounded-md bg-bg border border-border text-sm text-white placeholder-muted/60 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body"
+        />
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="lead-shift" class="block text-xs font-mono uppercase text-muted mb-1">
+            Preferred Time
+          </label>
+          <select
+            id="lead-shift"
+            name="shift"
+            class="w-full px-3 py-2.5 rounded-md bg-bg border border-border text-xs text-white focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-mono"
+          >
+            <option value="morning">Morning (5:30 AM - 10 AM)</option>
+            <option value="afternoon">Afternoon (10 AM - 5 PM)</option>
+            <option value="evening">Evening (5 PM - 10 PM)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="lead-goal" class="block text-xs font-mono uppercase text-muted mb-1">
+            Primary Goal
+          </label>
+          <select
+            id="lead-goal"
+            name="goal"
+            class="w-full px-3 py-2.5 rounded-md bg-bg border border-border text-xs text-white focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-mono"
+          >
+            <option value="hypertrophy">Muscle Hypertrophy</option>
+            <option value="strength">Powerlifting & Strength</option>
+            <option value="fatloss">Fat Loss & Conditioning</option>
+            <option value="student">Student Membership</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pt-2">
+        <Button type="submit" variant="primary" size="md" class="w-full">
+          Confirm Free Trial Slot
+        </Button>
+      </div>
+
+      <p class="text-[11px] text-muted text-center pt-1 font-mono">
+        Or walk straight in: 2nd Floor, Above Dalma Restaurant, Acharya Vihar.
+      </p>
+    </form>
+  </div>
+</dialog>
+
+<script>
+  const modal = document.getElementById('lead-modal') as HTMLDialogElement | null;
+  const closeBtn = document.getElementById('close-lead-modal');
+
+  // Open modal on global custom event
+  window.addEventListener('open-lead-modal', () => {
+    modal?.showModal();
+  });
+
+  // Open modal for elements with data-open-modal="lead-modal"
+  document.addEventListener('click', (e) => {
+    const target = (e.target as HTMLElement).closest('[data-open-modal="lead-modal"]');
+    if (target) {
+      e.preventDefault();
+      modal?.showModal();
+    }
+  });
+
+  closeBtn?.addEventListener('click', () => {
+    modal?.close();
+  });
+
+  // Close when clicking on backdrop
+  modal?.addEventListener('click', (e) => {
+    const rect = modal.getBoundingClientRect();
+    const isInDialog =
+      rect.top <= e.clientY &&
+      e.clientY <= rect.top + rect.height &&
+      rect.left <= e.clientX &&
+      e.clientX <= rect.left + rect.width;
+    if (!isInDialog) {
+      modal.close();
+    }
+  });
+</script>

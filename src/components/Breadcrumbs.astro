@@ -1,0 +1,60 @@
+---
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+  class?: string;
+}
+
+const { items, class: className = '' } = Astro.props;
+
+const siteUrl = Astro.site?.href || 'https://utkalfitnessclub.com';
+
+const schemaData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.label,
+    ...(item.href ? { item: new URL(item.href, siteUrl).href } : {}),
+  })),
+};
+---
+
+<nav aria-label="Breadcrumb" class={`py-3 text-xs font-mono text-muted ${className}`}>
+  <ol class="flex items-center gap-2 flex-wrap list-none p-0 m-0">
+    {
+      items.map((item, idx) => {
+        const isLast = idx === items.length - 1;
+        return (
+          <li class="flex items-center gap-2">
+            {!isLast && item.href ? (
+              <a
+                href={item.href}
+                class="hover:text-white transition-colors duration-150 focus-visible:outline-accent"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <span class="text-white font-semibold" aria-current={isLast ? 'page' : undefined}>
+                {item.label}
+              </span>
+            )}
+            {!isLast && (
+              <span class="text-border select-none" aria-hidden="true">
+                /
+              </span>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>
+
+<!-- BreadcrumbList JSON-LD -->
+<script type="application/ld+json" set:html={JSON.stringify(schemaData)} />

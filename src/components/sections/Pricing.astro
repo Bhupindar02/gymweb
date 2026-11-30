@@ -1,0 +1,117 @@
+---
+import { gymData } from '../../data/gymData';
+import Button from '../core/Button.astro';
+---
+
+<section id="pricing" class="py-24 bg-[#09090C] border-b border-border relative overflow-hidden" aria-labelledby="pricing-heading">
+  <!-- Outlined Ghost Background Word with Scroll Drift -->
+  <div
+    class="ghost-word"
+    data-ghost-word
+    data-direction="right"
+    data-distance="180"
+    aria-hidden="true"
+  >
+    MEMBERSHIP
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-card border border-border text-xs font-mono uppercase tracking-wider text-accent font-semibold mb-4">
+        Zero Hidden Fees
+      </div>
+      <h2 id="pricing-heading" class="text-3xl sm:text-5xl font-black font-headline tracking-tighter uppercase text-white leading-tight">
+        Transparent <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-titanium to-muted">Membership Plans</span>
+      </h2>
+      <p class="text-secondary text-base mt-4">
+        All memberships include full access to Olympic platforms, free weights, cardio decks, and certified trainer floor guidance.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {
+        gymData.pricingTiers.map((tier) => (
+          <div
+            class={`card-surface rounded-xl p-6 flex flex-col justify-between relative transition-all duration-300 ${
+              tier.isPopular
+                ? 'border-accent shadow-xl shadow-accent/10 ring-1 ring-accent'
+                : 'border-border hover:border-titanium/50'
+            }`}
+          >
+            {tier.badge && (
+              <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-accent text-[10px] font-mono font-bold uppercase tracking-wider text-white shadow-md">
+                {tier.badge}
+              </div>
+            )}
+
+            <div>
+              <div class="mb-4">
+                <h3 class="font-headline font-bold text-lg uppercase tracking-tight text-white">
+                  {tier.name}
+                </h3>
+                <p class="text-xs text-muted mt-1 min-h-[32px]">
+                  {tier.description}
+                </p>
+              </div>
+
+              <!-- Price Display -->
+              <div class="py-4 my-2 border-y border-border/60">
+                <div class="flex items-baseline gap-1">
+                  <span class="text-xs font-mono text-muted">₹</span>
+                  <span class="font-mono font-bold text-3xl sm:text-4xl text-white tracking-tight">
+                    {tier.price.toLocaleString('en-IN')}
+                  </span>
+                </div>
+                <span class="text-xs font-mono text-titanium mt-1 block">
+                  {tier.billing}
+                </span>
+              </div>
+
+              <!-- Features Checklist -->
+              <ul class="space-y-3 my-6 text-xs text-secondary leading-relaxed">
+                {tier.features.map((feat) => (
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t border-border/40">
+              <Button
+                href={`tel:${gymData.phoneClean}`}
+                variant={tier.isPopular ? 'primary' : 'outline'}
+                size="sm"
+                class="w-full text-center"
+              >
+                Join with {tier.name}
+              </Button>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Student Policy Note -->
+    <div class="mt-12 p-6 rounded-lg bg-card/60 border border-border max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-left">
+        <h4 class="font-headline font-bold text-sm uppercase text-white tracking-wider flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-accent"></span>
+          Student Discount Policy (INR 2,000/month)
+        </h4>
+        <p class="text-xs text-muted mt-1">
+          Valid college/university photo ID required upon on-boarding. Access window: 10:00 AM – 5:00 PM daily.
+        </p>
+      </div>
+      <a
+        href={`tel:${gymData.phoneClean}`}
+        class="shrink-0 text-xs font-headline font-bold uppercase tracking-wider text-accent hover:underline"
+      >
+        Enquire for Student Pass →
+      </a>
+    </div>
+  </div>
+</section>

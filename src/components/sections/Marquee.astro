@@ -1,0 +1,125 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+
+const marqueeItems = [
+  'Olympic heavy iron',
+  'Zumba and group combat',
+  'HIIT and cardio endurance',
+  'Steam spa and recovery',
+  'Post-workout nutrition bar',
+];
+---
+
+<section
+  class={`marquee-section relative py-4 sm:py-5 overflow-hidden bg-[#0A0A0D] border-y border-border select-none ${className}`}
+  aria-label="Facility Specializations and Amenities"
+  tabindex="0"
+>
+  <!-- Edge Gradient Masks for Cinematic Inset / Fade -->
+  <div
+    class="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-bg via-bg/80 to-transparent z-10"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-bg via-bg/80 to-transparent z-10"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Marquee Velocity Wrapper (targeted by ScrollTrigger for dynamic skew & speedup) -->
+  <div class="marquee-velocity flex will-change-transform">
+    <!-- Track 1: Screen-reader accessible original track -->
+    <div class="marquee-track flex shrink-0 items-center justify-around">
+      {
+        marqueeItems.map((item) => (
+          <div class="marquee-item flex items-center shrink-0 px-6 sm:px-10">
+            <span class="font-headline font-bold text-xs sm:text-sm uppercase tracking-widest text-titanium hover:text-white transition-colors duration-200">
+              {item}
+            </span>
+            <span
+              class="ml-6 sm:ml-10 text-accent text-[10px] sm:text-xs select-none opacity-80"
+              aria-hidden="true"
+            >
+              ✦
+            </span>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Track 2: Exact duplicate for continuous seamless loop (aria-hidden) -->
+    <div
+      class="marquee-track flex shrink-0 items-center justify-around"
+      aria-hidden="true"
+    >
+      {
+        marqueeItems.map((item) => (
+          <div class="marquee-item flex items-center shrink-0 px-6 sm:px-10">
+            <span class="font-headline font-bold text-xs sm:text-sm uppercase tracking-widest text-titanium hover:text-white transition-colors duration-200">
+              {item}
+            </span>
+            <span
+              class="ml-6 sm:ml-10 text-accent text-[10px] sm:text-xs select-none opacity-80"
+              aria-hidden="true"
+            >
+              ✦
+            </span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .marquee-section {
+    contain: layout paint;
+  }
+
+  .marquee-velocity {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    transform: translateZ(0);
+  }
+
+  .marquee-track {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    white-space: nowrap;
+    animation: marqueeScroll 20s linear infinite;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+  }
+
+  @keyframes marqueeScroll {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-100%, 0, 0);
+    }
+  }
+
+  /* Pause loop when hovered or focused via keyboard tab */
+  .marquee-section:hover .marquee-track,
+  .marquee-section:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Static under reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none !important;
+      transform: none !important;
+    }
+
+    .marquee-velocity {
+      transform: none !important;
+    }
+  }
+</style>

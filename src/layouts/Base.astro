@@ -1,0 +1,258 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/core/Header.astro';
+import Footer from '../components/core/Footer.astro';
+import MobileDock from '../components/core/MobileDock.astro';
+import LeadModal from '../components/core/LeadModal.astro';
+import { gymData } from '../data/gymData';
+import '../styles/fonts.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  lang?: 'en-IN' | 'or-IN';
+  noindex?: boolean;
+  jsonLd?: Array<Record<string, any>>;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogImage = '/images/og-default.jpg',
+  lang = 'en-IN',
+  noindex = false,
+  jsonLd = [],
+} = Astro.props;
+
+const siteUrl = Astro.site?.href || 'https://utkalfitnessclub.com';
+const currentPath = canonicalPath || Astro.url.pathname;
+const canonicalURL = new URL(currentPath, siteUrl);
+const ogImageURL = new URL(ogImage, siteUrl);
+
+// hreflang alternate URLs
+const cleanPath = currentPath.startsWith('/') ? currentPath : `/${currentPath}`;
+const englishHreflang = new URL(cleanPath, siteUrl).href;
+
+// Default LocalBusiness ExerciseGym Schema if none provided
+const defaultLocalGymSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ExerciseGym',
+  name: gymData.name,
+  description: gymData.description,
+  image: new URL('/images/gym-floor.jpg', siteUrl).href,
+  telephone: gymData.phone,
+  priceRange: '₹2,000 - ₹22,000',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: gymData.address.full,
+    addressLocality: gymData.address.city,
+    addressRegion: gymData.address.state,
+    postalCode: gymData.address.pincode,
+    addressCountry: 'IN',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 20.2985,
+    longitude: 85.8315,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '05:30',
+      closes: '22:00',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Sunday'],
+      opens: '06:00',
+      closes: '12:00',
+    },
+  ],
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: gymData.stats.rating,
+    reviewCount: '650',
+  },
+};
+
+const allJsonLd = jsonLd.length > 0 ? jsonLd : [defaultLocalGymSchema];
+const ogLocale = lang === 'or-IN' ? 'or_IN' : 'en_IN';
+---
+
+<!doctype html>
+<html lang={lang} class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Unique Title & Meta Description -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    
+    <!-- Self-referencing Canonical -->
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Robots Meta -->
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+
+    <!-- Canonical & Alternate Hreflang Tags -->
+    <link rel="alternate" hreflang="en-IN" href={englishHreflang} />
+    <link rel="alternate" hreflang="x-default" href={englishHreflang} />
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#08080A" />
+
+    <!-- Favicon Set -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:site_name" content={gymData.name} />
+    <meta property="og:locale" content={ogLocale} />
+
+    <!-- Twitter Card Metadata -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={ogImageURL} />
+
+    <!-- Preload strictly the headline font (Space Grotesk) -->
+    <link
+      rel="preload"
+      href="/fonts/space-grotesk.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- Multi-Schema JSON-LD Array Injection -->
+    {
+      allJsonLd.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+
+    <!-- Astro 5 ClientRouter for View Transitions -->
+    <ClientRouter fallback="swap" />
+
+    <!-- 350ms View Transition Crossfade with Reduced Motion Override -->
+    <style is:global>
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation-duration: 350ms;
+        animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-bg text-white selection:bg-accent-start selection:text-white" id="top">
+    <!-- Global Film-Grain Overlay -->
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <!-- WCAG 2.2 Skip to Content Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header Slot (defaults to Header) -->
+    <slot name="header">
+      <Header currentPath={currentPath} lang={lang} />
+    </slot>
+
+    <!-- Main Landmark with bottom padding on mobile so MobileDock never covers content -->
+    <main id="main-content" tabIndex={-1} class="pb-24 sm:pb-0">
+      <slot />
+    </main>
+
+    <!-- Footer Slot (defaults to Footer) -->
+    <slot name="footer">
+      <Footer />
+    </slot>
+
+    <!-- Mobile Action Dock (visible below 640px) -->
+    <MobileDock />
+
+    <!-- Global Lead Capture Modal Dialog -->
+    <LeadModal />
+
+    <!-- Deferred Smooth Scroll & Motion Chunk Loader with ClientRouter Integration -->
+    <script>
+      let motionModule: typeof import('../scripts/motion') | null = null;
+      let isMotionLoading = false;
+
+      const loadMotion = () => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          return;
+        }
+
+        if (motionModule) {
+          motionModule.initMotion();
+          return;
+        }
+        if (isMotionLoading) return;
+        isMotionLoading = true;
+
+        import('../scripts/motion')
+          .then((mod) => {
+            motionModule = mod;
+            mod.initMotion();
+          })
+          .catch((err) => {
+            console.warn('Motion bundle deferred loading skipped:', err);
+          })
+          .finally(() => {
+            isMotionLoading = false;
+          });
+      };
+
+      const scheduleMotionLoad = () => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          return;
+        }
+
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(() => loadMotion(), { timeout: 800 });
+        } else {
+          setTimeout(loadMotion, 200);
+        }
+
+        // Trigger immediately on first user scroll or touch interaction
+        window.addEventListener('scroll', loadMotion, { once: true, passive: true });
+        window.addEventListener('touchstart', loadMotion, { once: true, passive: true });
+      };
+
+      // ClientRouter Lifecycle
+      document.addEventListener('astro:page-load', () => {
+        if (motionModule) {
+          motionModule.initMotion();
+        } else {
+          scheduleMotionLoad();
+        }
+      });
+
+      document.addEventListener('astro:before-swap', () => {
+        motionModule?.destroyMotion();
+      });
+
+      // Immediate initial scheduling
+      scheduleMotionLoad();
+    </script>
+  </body>
+</html>

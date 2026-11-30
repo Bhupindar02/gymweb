@@ -1,0 +1,149 @@
+---
+import { gymData } from '../../data/gymData';
+
+const currentYear = new Date().getFullYear();
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { label: 'Facilities', href: '#amenities' },
+  { label: 'Classes', href: '#schedule' },
+  { label: 'Membership', href: '#pricing' },
+  { label: 'Trainers', href: '#coaches' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'FAQ', href: '#faq' },
+  { label: 'Contact', href: '#location' },
+];
+
+const resolveHref = (href: string) => {
+  if (href.startsWith('#') && currentPath !== '/') {
+    return `/${href}`;
+  }
+  return href;
+};
+
+const legalLinks = [
+  { label: 'Privacy Policy', href: '/privacy' },
+  { label: 'Terms of Service', href: '/terms' },
+];
+---
+
+<footer class="bg-[#0A0A0D] border-t border-border pt-16 pb-12 text-secondary" role="contentinfo">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+      <!-- Col 1: Brand & NAP Summary -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <img
+            src="/images/logo.png"
+            alt="Utkal Fitness Club Logo"
+            width="40"
+            height="40"
+            class="w-10 h-10 object-contain drop-shadow-[0_0_8px_rgba(255,30,45,0.35)]"
+          />
+          <span class="font-headline font-bold text-lg text-white uppercase tracking-tight">
+            {gymData.name}
+          </span>
+        </div>
+        <p class="text-sm text-muted leading-relaxed">
+          {gymData.tagline} Bhubaneswar's benchmark training facility engineered for progressive overload and pure athletic output.
+        </p>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-card border border-border text-xs text-titanium font-mono">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Open Today: {gymData.hours.weekday.split(': ')[1]}</span>
+        </div>
+      </div>
+
+      <!-- Col 2: Navigation Links (Facilities, Classes, Membership, Trainers, Blog, FAQ, Contact) -->
+      <div class="space-y-4">
+        <h3 class="font-headline font-bold text-sm text-white uppercase tracking-wider">
+          Explore UFC
+        </h3>
+        <ul class="space-y-2 text-sm">
+          {
+            navLinks.map((link) => (
+              <li>
+                <a href={resolveHref(link.href)} class="hover:text-white transition-colors">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Col 3: Real-Text Operating Hours -->
+      <div class="space-y-4">
+        <h3 class="font-headline font-bold text-sm text-white uppercase tracking-wider">
+          Operating Hours
+        </h3>
+        <ul class="space-y-3 text-sm">
+          <li class="flex flex-col">
+            <span class="text-xs uppercase font-mono text-muted">Monday – Saturday</span>
+            <span class="font-medium text-white">5:30 AM – 10:00 PM</span>
+          </li>
+          <li class="flex flex-col">
+            <span class="text-xs uppercase font-mono text-muted">Sunday</span>
+            <span class="font-medium text-white">6:00 AM – 12:00 PM (Noon)</span>
+          </li>
+          <li class="text-xs text-muted pt-1">
+            *Off-peak student hours: 10:00 AM – 5:00 PM daily
+          </li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Real-Text Location, Address & Phone (Identical NAP) -->
+      <div class="space-y-4">
+        <h3 class="font-headline font-bold text-sm text-white uppercase tracking-wider">
+          Facility Address
+        </h3>
+        <address class="not-italic text-sm text-secondary space-y-2 leading-relaxed">
+          <p>
+            {gymData.address.street},<br />
+            {gymData.address.landmark},<br />
+            {gymData.address.locality},<br />
+            {gymData.address.city}, {gymData.address.state} — {gymData.address.pincode}
+          </p>
+          <p class="pt-2">
+            <a
+              href={`tel:${gymData.phoneClean}`}
+              class="font-mono text-white hover:text-accent flex items-center gap-2"
+            >
+              <span class="text-accent">Phone:</span> {gymData.phone}
+            </a>
+          </p>
+          <p class="pt-1">
+            <a
+              href={gymData.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-xs text-accent hover:underline font-headline font-bold uppercase tracking-wider"
+            >
+              Get Google Maps Directions
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </p>
+        </address>
+      </div>
+    </div>
+
+    <!-- Bottom Bar with Privacy, Terms & Legal -->
+    <div class="pt-8 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <p>
+        &copy; {currentYear} {gymData.name}. All rights reserved. Designed for elite human performance.
+      </p>
+      <div class="flex items-center gap-6">
+        {
+          legalLinks.map((link) => (
+            <a href={link.href} class="hover:text-white transition-colors">
+              {link.label}
+            </a>
+          ))
+        }
+        <span>WCAG 2.2 AA</span>
+        <a href="#top" class="hover:text-white transition-colors">Back to Top ↑</a>
+      </div>
+    </div>
+  </div>
+</footer>

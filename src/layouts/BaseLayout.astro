@@ -1,0 +1,137 @@
+---
+import Header from '../components/core/Header.astro';
+import Footer from '../components/core/Footer.astro';
+import { gymData } from '../data/gymData';
+import '../styles/fonts.css';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${gymData.name} — Premier Gym in Acharya Vihar, Bhubaneswar`,
+  description = gymData.description,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, 'https://utkalfitnessclub.com');
+
+const schemaData = {
+  '@context': 'https://schema.org',
+  '@type': 'ExerciseGym',
+  'name': gymData.name,
+  'description': gymData.description,
+  'image': 'https://utkalfitnessclub.com/images/gym-floor.jpg',
+  'telephone': gymData.phone,
+  'priceRange': '₹2,000 - ₹22,000',
+  'address': {
+    '@type': 'PostalAddress',
+    'streetAddress': gymData.address.full,
+    'addressLocality': gymData.address.city,
+    'addressRegion': gymData.address.state,
+    'postalCode': gymData.address.pincode,
+    'addressCountry': 'IN',
+  },
+  'geo': {
+    '@type': 'GeoCoordinates',
+    'latitude': 20.2985,
+    'longitude': 85.8315,
+  },
+  'openingHoursSpecification': [
+    {
+      '@type': 'OpeningHoursSpecification',
+      'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      'opens': '05:30',
+      'closes': '22:00',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      'dayOfWeek': ['Sunday'],
+      'opens': '06:00',
+      'closes': '12:00',
+    },
+  ],
+  'aggregateRating': {
+    '@type': 'AggregateRating',
+    'ratingValue': gymData.stats.rating,
+    'reviewCount': '650',
+  },
+};
+---
+
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta name="theme-color" content="#08080A" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={gymData.name} />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Preload ONLY the headline font (Space Grotesk) as requested -->
+    <link
+      rel="preload"
+      href="/fonts/space-grotesk.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- LocalBusiness Schema.org Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
+  </head>
+  <body class="bg-bg text-white selection:bg-accent-start selection:text-white" id="top">
+    <!-- Global Film-Grain Overlay (static SVG noise, 3% opacity, fixed, pointer-events none) -->
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <!-- WCAG 2.2 Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <Header />
+
+    <main id="main-content" tabIndex={-1}>
+      <slot />
+    </main>
+
+    <Footer />
+
+    <!-- Deferred Smooth Scroll & Motion Chunk Loader (Loads only after first paint, respects prefers-reduced-motion) -->
+    <script>
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion) {
+        const loadMotion = () => {
+          import('../scripts/motion').then(({ initMotion }) => {
+            initMotion();
+          }).catch((err) => {
+            console.warn('Motion bundle deferred loading skipped:', err);
+          });
+        };
+
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(() => loadMotion(), { timeout: 2500 });
+        } else {
+          window.addEventListener('load', () => setTimeout(loadMotion, 500));
+        }
+      }
+    </script>
+  </body>
+</html>

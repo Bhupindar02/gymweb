@@ -1,0 +1,75 @@
+---
+import { gymData } from '../../data/gymData';
+---
+
+<section id="coaches" class="py-24 bg-bg border-b border-border relative overflow-hidden" aria-labelledby="coaches-heading">
+  <!-- Outlined Ghost Background Word with Scroll Drift -->
+  <div
+    class="ghost-word"
+    data-ghost-word
+    data-direction="left"
+    data-distance="160"
+    aria-hidden="true"
+  >
+    ATHLETES
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-card border border-border text-xs font-mono uppercase tracking-wider text-accent font-semibold mb-4">
+        Floor Leadership
+      </div>
+      <h2 id="coaches-heading" class="text-3xl sm:text-5xl font-black font-headline tracking-tighter uppercase text-white leading-tight">
+        Certified <span class="text-accent">Strength Coaches</span>
+      </h2>
+      <p class="text-secondary text-base mt-4">
+        Our trainers hold globally accredited certifications in kinesiology, biomechanics, and sports nutrition.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {
+        gymData.coaches.map((coach) => (
+          <div class="card-surface rounded-xl p-8 border border-border hover:border-titanium/50 transition-all duration-300 flex flex-col justify-between group">
+            <div>
+              <!-- Avatar Graphic Placeholder with Athletic Monogram -->
+              <div class="w-16 h-16 rounded-lg bg-bg border border-border flex items-center justify-center font-headline font-black text-2xl text-accent mb-6 group-hover:scale-105 transition-transform">
+                {coach.name.split(' ').map((n) => n[0]).join('')}
+              </div>
+
+              <div class="mb-4">
+                <span class="text-xs font-mono uppercase text-muted block mb-1">
+                  {coach.experience} Experience
+                </span>
+                <h3 class="font-headline font-bold text-xl uppercase tracking-tight text-white group-hover:text-titanium transition-colors">
+                  {coach.name}
+                </h3>
+                <p class="text-xs font-mono text-accent mt-0.5 font-semibold">
+                  {coach.role}
+                </p>
+              </div>
+
+              <div class="space-y-3 pt-4 border-t border-border/50 text-xs">
+                <div>
+                  <span class="text-muted uppercase font-mono block">Specialization:</span>
+                  <span class="text-secondary font-medium">{coach.specialization}</span>
+                </div>
+                <div>
+                  <span class="text-muted uppercase font-mono block">Accreditation:</span>
+                  <span class="text-titanium font-semibold">{coach.certification}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-border/40">
+              <span class="text-[11px] font-mono uppercase text-muted flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                Active on Floor This Week
+              </span>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

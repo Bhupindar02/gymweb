@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/sections/Hero.astro';
+import Marquee from '../components/sections/Marquee.astro';
+import About from '../components/sections/About.astro';
+import Amenities from '../components/sections/Amenities.astro';
+import Programs from '../components/sections/Programs.astro';
+import Pricing from '../components/sections/Pricing.astro';
+import Coaches from '../components/sections/Coaches.astro';
+import LocationContact from '../components/sections/LocationContact.astro';
+
+import ScheduleFilter from '../islands/ScheduleFilter';
+import PricingCalculator from '../islands/PricingCalculator';
+---
+
+<Base
+  title="Utkal Fitness Club — Premier Strength Gym in Acharya Vihar, Bhubaneswar"
+  description="Bhubaneswar's elite strength and conditioning facility in Acharya Vihar. Olympic lifting platforms, imported biomechanical machinery, certified trainers, and student plans from ₹2,000/month."
+  canonicalPath="/"
+>
+  <!-- Three-Layer Cinematic Hero (Static Output / Zero Blocking JS / Real Image / Glass Stats Strip) -->
+  <Hero />
+
+  <!-- Continuous 20s Infinite Marquee Loop with Scroll Velocity Interaction -->
+  <Marquee />
+
+  <!-- About & Ethos (Static Astro / Zero JS) -->
+  <About />
+
+  <!-- Facility Amenities & Equipment (Static Astro / Zero JS) -->
+  <Amenities />
+
+  <!-- Training Protocols & Disciplines (Static Astro / Zero JS) -->
+  <Programs />
+
+  <!-- Interactive Weekly Schedule Island (Preact Island hydrated on visibility) -->
+  <section id="schedule" class="py-24 bg-bg border-b border-border" aria-labelledby="schedule-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-card border border-border text-xs font-mono uppercase tracking-wider text-accent font-semibold mb-4">
+          Floor Operating Slots
+        </div>
+        <h2 id="schedule-heading" class="text-3xl sm:text-5xl font-black font-headline tracking-tighter uppercase text-white leading-tight">
+          Training <span class="text-accent">Timetable</span>
+        </h2>
+        <p class="text-secondary text-base mt-4">
+          Browse daily coached workshops, hypertrophy blocks, and open floor lifting windows across morning and evening shifts.
+        </p>
+      </div>
+
+      <ScheduleFilter client:visible />
+    </div>
+  </section>
+
+  <!-- Membership Pricing Tiers (Static Astro / Zero JS) -->
+  <Pricing />
+
+  <!-- Interactive Calculator Island (Preact Island hydrated on visibility) -->
+  <section id="calculator" class="py-20 bg-[#09090C] border-b border-border" aria-label="Membership Calculator">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <PricingCalculator client:visible />
+    </div>
+  </section>
+
+  <!-- Certified Coaching Staff (Static Astro / Zero JS) -->
+  <Coaches />
+
+  <!-- Physical Location & Contact (Static Astro / Zero JS) -->
+  <LocationContact />
+</Base>

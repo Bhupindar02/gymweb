@@ -1,0 +1,178 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-text-white);
+    font-family: 'Inter', 'Inter Fallback', Arial, sans-serif;
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-white);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Custom ::selection in crimson */
+  ::selection {
+    background-color: #E51924;
+    color: #FFFFFF;
+  }
+
+  ::-moz-selection {
+    background-color: #E51924;
+    color: #FFFFFF;
+  }
+
+  /* Focus visible WCAG 2.2 AA compliance */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: var(--radius-8);
+  }
+
+  /* Skip to content link for a11y */
+  .skip-link {
+    position: absolute;
+    top: -9999px;
+    left: 1rem;
+    background: var(--color-accent-start);
+    color: #FFFFFF;
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+    z-index: 9999;
+    border-radius: var(--radius-8);
+    transition: top var(--duration-180) var(--ease-out-expo);
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* Headlines styling */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Space Grotesk', 'Space Grotesk Fallback', Arial, sans-serif;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  /* Slim dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: var(--radius-pill);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent-start);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) var(--color-bg);
+  }
+}
+
+/* Global Film-Grain Overlay: static SVG noise, 3% opacity, fixed, pointer-events none */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url('/noise.svg');
+  background-repeat: repeat;
+}
+
+/* Outlined Ghost Typography Words */
+.ghost-word {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Space Grotesk', 'Space Grotesk Fallback', Arial, sans-serif;
+  font-size: clamp(4.5rem, 16vw, 13.5rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.12);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  opacity: 0.85;
+  will-change: transform;
+}
+
+/* Reduced motion overrides: disables animations and transitions */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 20px rgba(255, 30, 45, 0.4);
+  }
+
+  .border-subtle {
+    border: 1px solid var(--color-border);
+  }
+
+  .card-surface {
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+  }
+
+  .btn-gradient {
+    background: linear-gradient(135deg, var(--color-accent-start) 0%, var(--color-accent-end) 100%);
+    color: #FFFFFF;
+    transition: transform var(--duration-180) var(--ease-out-expo), box-shadow var(--duration-180) var(--ease-out-expo);
+  }
+
+  .btn-gradient:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(229, 25, 36, 0.35);
+  }
+
+  .btn-gradient:active {
+    transform: translateY(0);
+  }
+}
