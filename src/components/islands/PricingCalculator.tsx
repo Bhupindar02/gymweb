@@ -28,6 +28,29 @@ export default function PricingCalculator() {
   const standardMonthlyEquivalent = 2800 * (duration === '1' ? 1 : duration === '3' ? 3 : 12);
   const totalSavings = Math.max(0, standardMonthlyEquivalent - baseTotal);
 
+  const formatEstimateWhatsAppUrl = () => {
+    const periodLabel = duration === '1' ? '1 Month' : `${duration} Months`;
+    const categoryLabel = isStudent ? 'Student (ID Required)' : 'General Athlete';
+    const ptLabel = includePT
+      ? `Included (+₹${(duration === '1' ? 3000 : duration === '3' ? 7500 : 20000).toLocaleString('en-IN')})`
+      : 'Not Selected';
+
+    const message = [
+      `Hi Utkal Fitness Club, I calculated a customized membership plan on your website:`,
+      ``,
+      `🏋️ *Category:* ${categoryLabel}`,
+      `⏱️ *Commitment:* ${periodLabel}`,
+      `⚡ *Personal Coaching:* ${ptLabel}`,
+      `💰 *Effective Rate:* ₹${monthlyRate.toLocaleString('en-IN')}/mo`,
+      `💳 *Total Investment:* ₹${grandTotal.toLocaleString('en-IN')}`,
+      `📍 *Branch:* Acharya Vihar, Bhubaneswar`,
+      ``,
+      `Please let me know how I can lock in this estimated rate and get started!`,
+    ].join('\n');
+
+    return `https://wa.me/917381131212?text=${encodeURIComponent(message)}`;
+  };
+
   return (
     <div className="card-surface rounded-xl p-6 sm:p-8 border border-border">
       <div className="mb-6 pb-6 border-b border-border">
@@ -167,10 +190,16 @@ export default function PricingCalculator() {
           </div>
 
           <a
-            href="tel:+917381131212"
-            className="w-full text-center py-3.5 px-4 rounded-md bg-gradient-to-r from-[#FF1E2D] via-[#E51924] to-[#C4121D] text-white text-xs font-headline font-bold uppercase tracking-wider shadow-lg shadow-accent/25 hover:shadow-accent/40 hover:-translate-y-0.5 active:translate-y-0 transition-all relative z-10"
+            href={formatEstimateWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full inline-flex items-center justify-center gap-2 text-center py-3.5 px-4 rounded-md bg-gradient-to-r from-[#FF1E2D] via-[#E51924] to-[#C4121D] text-white text-xs font-headline font-bold uppercase tracking-wider shadow-lg shadow-accent/25 hover:shadow-accent/40 hover:-translate-y-0.5 active:translate-y-0 transition-all relative z-10 group"
+            aria-label="Lock in this estimated rate on WhatsApp"
           >
-            Lock In This Rate (+91 73811 31212)
+            <svg className="w-4 h-4 text-emerald-400 group-hover:scale-110 transition-transform shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824z" />
+            </svg>
+            <span>Lock In This Rate on WhatsApp</span>
           </a>
         </div>
       </div>

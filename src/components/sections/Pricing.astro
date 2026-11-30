@@ -1,6 +1,32 @@
 ---
 import { gymData } from '../../data/gymData';
-import Button from '../core/Button.astro';
+
+const formatWhatsAppPlanUrl = (tier: { name: string; price: number; billing: string; badge?: string }) => {
+  const badgeText = tier.badge ? ` (${tier.badge})` : '';
+  const message = [
+    'Hi Utkal Fitness Club, I would like to join under the following membership plan:',
+    '',
+    `🏋️ *Plan:* ${tier.name}${badgeText}`,
+    `💰 *Price:* ₹${tier.price.toLocaleString('en-IN')} (${tier.billing})`,
+    '📍 *Branch:* Acharya Vihar, Bhubaneswar',
+    '',
+    'Please share the enrollment process and available offers with me!',
+  ].join('\n');
+
+  return 'https://wa.me/917381131212?text=' + encodeURIComponent(message);
+};
+
+const studentMessage = [
+  'Hi Utkal Fitness Club, I am a student interested in the Student Discount Plan (₹2,000/month).',
+  '',
+  '🏋️ *Plan:* Student Power Discount',
+  '💰 *Price:* ₹2,000 / month (Valid College ID)',
+  '📍 *Branch:* Acharya Vihar, Bhubaneswar',
+  '',
+  'Please guide me with the student verification and enrollment formalities!',
+].join('\n');
+
+const studentWhatsAppUrl = 'https://wa.me/917381131212?text=' + encodeURIComponent(studentMessage);
 ---
 
 <section id="pricing" class="py-24 bg-[#09090C] border-b border-border relative overflow-hidden" aria-labelledby="pricing-heading">
@@ -81,14 +107,22 @@ import Button from '../core/Button.astro';
             </div>
 
             <div class="pt-4 border-t border-border/40">
-              <Button
-                href={`tel:${gymData.phoneClean}`}
-                variant={tier.isPopular ? 'primary' : 'outline'}
-                size="sm"
-                class="w-full text-center"
+              <a
+                href={formatWhatsAppPlanUrl(tier)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={`w-full inline-flex items-center justify-center gap-2 font-headline font-bold uppercase tracking-wide py-3 px-4 text-xs rounded-lg transition-all duration-200 select-none cursor-pointer group ${
+                  tier.isPopular
+                    ? 'bg-gradient-to-r from-[#FF1E2D] to-[#C4121D] text-white hover:from-[#FF1E2D] hover:to-[#D81320] shadow-lg shadow-accent/20 active:translate-y-0.5'
+                    : 'bg-card text-white border border-border hover:border-emerald-500/50 hover:text-emerald-400 active:translate-y-0.5'
+                }`}
+                aria-label={`Join with ${tier.name} via WhatsApp`}
               >
-                Join with {tier.name}
-              </Button>
+                <svg class="w-4 h-4 text-emerald-400 group-hover:scale-110 transition-transform shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824z" />
+                </svg>
+                <span>Join with {tier.name}</span>
+              </a>
             </div>
           </div>
         ))
@@ -107,10 +141,15 @@ import Button from '../core/Button.astro';
         </p>
       </div>
       <a
-        href={`tel:${gymData.phoneClean}`}
-        class="shrink-0 text-xs font-headline font-bold uppercase tracking-wider text-accent hover:underline"
+        href={studentWhatsAppUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shrink-0 inline-flex items-center gap-1.5 text-xs font-headline font-bold uppercase tracking-wider text-emerald-400 hover:text-emerald-300 transition-colors group"
       >
-        Enquire for Student Pass →
+        <svg class="w-4 h-4 text-emerald-400 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824z" />
+        </svg>
+        <span>Enquire for Student Pass →</span>
       </a>
     </div>
   </div>
