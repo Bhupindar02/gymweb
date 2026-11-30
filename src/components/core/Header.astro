@@ -171,83 +171,88 @@ const classesList = [
     <button
       type="button"
       id="mobile-menu-toggle"
-      class="lg:hidden p-2 rounded-md text-secondary hover:text-white border border-border focus-visible:outline-accent"
+      class="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-white/[0.05] border border-white/10 text-white hover:bg-white/[0.1] active:scale-95 transition-all focus-visible:outline-accent"
       aria-label="Open navigation menu"
       aria-expanded="false"
       aria-controls="mobile-menu-sheet"
     >
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
       </svg>
     </button>
   </div>
+</header>
 
-  <!-- Mobile Full-Screen Menu Sheet -->
-  <div
-    id="mobile-menu-sheet"
-    class="fixed inset-0 bg-[#08080A]/98 backdrop-blur-2xl z-50 flex flex-col justify-between p-6 opacity-0 pointer-events-none transition-all duration-300 ease-out-expo lg:hidden"
-    aria-hidden="true"
-  >
-    <!-- Top Header in Sheet -->
-    <div class="flex items-center justify-between pb-6 border-b border-border">
-      <div class="flex items-center gap-2.5">
-        <img
-          src="/images/logo.png"
-          alt="Utkal Fitness Club Logo"
-          width="36"
-          height="36"
-          class="w-9 h-9 object-contain drop-shadow-[0_0_8px_rgba(255,30,45,0.35)]"
-        />
-        <span class="font-headline font-bold text-sm uppercase text-white">
+<!-- Mobile Full-Screen Menu Sheet (Rendered outside <header> to avoid backdrop-filter containment issues on scroll) -->
+<div
+  id="mobile-menu-sheet"
+  class="fixed inset-0 bg-[#08080A]/98 backdrop-blur-2xl z-[120] flex flex-col justify-between p-6 opacity-0 pointer-events-none transition-all duration-300 ease-out-expo lg:hidden"
+  aria-hidden="true"
+>
+  <!-- Top Header in Sheet -->
+  <div class="flex items-center justify-between pb-6 border-b border-border/80">
+    <div class="flex items-center gap-2.5">
+      <img
+        src="/images/logo.png"
+        alt="Utkal Fitness Club Logo"
+        width="36"
+        height="36"
+        class="w-9 h-9 object-contain drop-shadow-[0_0_8px_rgba(255,30,45,0.35)]"
+      />
+      <div class="flex flex-col">
+        <span class="font-headline font-bold text-sm uppercase text-white tracking-tight">
           Utkal Fitness Club
         </span>
+        <span class="text-[9px] uppercase font-mono tracking-widest text-muted">
+          Acharya Vihar
+        </span>
       </div>
-      <button
-        type="button"
-        id="close-mobile-menu"
-        class="p-2 rounded text-muted hover:text-white border border-border focus-visible:outline-accent"
-        aria-label="Close navigation menu"
-      >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
     </div>
+    <button
+      type="button"
+      id="close-mobile-menu"
+      class="w-10 h-10 flex items-center justify-center rounded-xl bg-white/[0.05] border border-white/10 text-muted hover:text-white hover:bg-white/[0.1] active:scale-95 transition-all focus-visible:outline-accent"
+      aria-label="Close navigation menu"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
 
-    <!-- Staggered Nav Links -->
-    <nav class="flex flex-col gap-4 py-8 overflow-y-auto" aria-label="Mobile Navigation">
-      {
-        navItems.map((item, idx) => (
-          <a
-            href={resolveHref(item.href)}
-            class="mobile-nav-link text-2xl font-headline font-bold uppercase text-white hover:text-accent transition-colors flex items-center justify-between py-2 border-b border-border/40"
-            style={`transition-delay: ${idx * 40}ms;`}
-          >
-            <span>{item.label}</span>
-            <span class="text-xs font-mono text-muted">0{idx + 1} →</span>
-          </a>
-        ))
-      }
-    </nav>
-
-    <!-- Bottom Controls in Sheet -->
-    <div class="space-y-4 pt-6 border-t border-border">
-      <button
-        type="button"
-        data-open-modal="lead-modal"
-        class="w-full py-3.5 rounded-md bg-gradient-to-r from-[#E51924] to-[#C4121D] text-white text-sm font-headline font-bold uppercase tracking-wider text-center shadow-lg"
-      >
-        Book Free Pass
-      </button>
-
-      <div class="text-center">
-        <a href={`tel:${gymData.phoneClean}`} class="text-xs font-mono text-titanium hover:text-white">
-          Direct Line: {gymData.phone}
+  <!-- Staggered Nav Links -->
+  <nav class="flex flex-col gap-3 py-6 overflow-y-auto" aria-label="Mobile Navigation">
+    {
+      navItems.map((item, idx) => (
+        <a
+          href={resolveHref(item.href)}
+          class="mobile-nav-link text-xl sm:text-2xl font-headline font-bold uppercase text-white hover:text-accent transition-colors flex items-center justify-between py-2.5 border-b border-border/40"
+          style={`transition-delay: ${idx * 40}ms;`}
+        >
+          <span>{item.label}</span>
+          <span class="text-xs font-mono text-muted">0{idx + 1} →</span>
         </a>
-      </div>
+      ))
+    }
+  </nav>
+
+  <!-- Bottom Controls in Sheet -->
+  <div class="space-y-4 pt-6 border-t border-border/80">
+    <button
+      type="button"
+      data-open-modal="lead-modal"
+      class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#FF1E2D] to-[#C4121D] text-white text-sm font-headline font-black uppercase tracking-wider text-center shadow-lg shadow-accent/25 active:scale-[0.98] transition-transform cursor-pointer"
+    >
+      Book Free Pass
+    </button>
+
+    <div class="text-center">
+      <a href={`tel:${gymData.phoneClean}`} class="text-xs font-mono text-titanium hover:text-white transition-colors">
+        Direct Line: {gymData.phone}
+      </a>
     </div>
   </div>
-</header>
+</div>
 
 <style>
   /* Header Scrolled State */

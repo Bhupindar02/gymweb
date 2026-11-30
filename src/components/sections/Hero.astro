@@ -95,23 +95,32 @@ const statsStrip = [
       </h1>
 
       <!-- Landmark Line -->
-      <p class="text-base sm:text-lg md:text-xl font-headline font-semibold uppercase tracking-wider text-titanium mb-8">
+      <p class="text-sm sm:text-lg md:text-xl font-headline font-semibold uppercase tracking-wider text-titanium mb-6 sm:mb-8">
         Opposite Central Honda, Acharya Vihar, Bhubaneswar
       </p>
 
-      <!-- Action Buttons -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-8">
+      <!-- Action Buttons (Tailored for mobile touch UX while preserving desktop layout) -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 mb-6 sm:mb-8 w-full max-w-xs sm:max-w-none mx-auto">
         <button
           type="button"
           data-open-modal="lead-modal"
-          class="w-full sm:w-auto inline-flex items-center justify-center font-headline font-bold uppercase tracking-tight transition-all duration-200 px-8 py-4 text-base rounded-md bg-gradient-to-r from-[#E51924] to-[#C4121D] text-white hover:from-[#FF1E2D] hover:to-[#D81320] shadow-xl shadow-accent/25 active:translate-y-0.5 focus-visible:outline-accent cursor-pointer"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-headline font-bold uppercase tracking-wide sm:tracking-tight transition-all duration-200 px-5 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base rounded-xl sm:rounded-md bg-gradient-to-r from-[#FF1E2D] to-[#C4121D] text-white hover:from-[#FF1E2D] hover:to-[#D81320] shadow-lg shadow-accent/25 active:scale-[0.98] sm:active:translate-y-0.5 focus-visible:outline-accent cursor-pointer group"
         >
-          Claim 1-Day Free Trial
+          <span>Claim 1-Day Free Trial</span>
+          <svg class="w-4 h-4 text-white/90 group-hover:translate-x-0.5 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
         </button>
 
-        <Button href="#amenities" size="lg" variant="secondary" class="w-full sm:w-auto">
-          Explore Workout Zones
-        </Button>
+        <a
+          href="#amenities"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-headline font-bold uppercase tracking-wide sm:tracking-wider transition-all duration-200 px-5 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base rounded-xl sm:rounded-md bg-white/[0.04] sm:bg-card border border-white/10 sm:border-border text-titanium hover:text-white hover:border-titanium active:scale-[0.98] sm:active:translate-y-0.5 focus-visible:outline-accent text-center backdrop-blur-sm sm:backdrop-blur-none group"
+        >
+          <span>Explore Workout Zones</span>
+          <svg class="w-4 h-4 text-titanium/80 group-hover:text-white group-hover:translate-y-0.5 transition-all shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
       </div>
     </div>
 

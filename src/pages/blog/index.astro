@@ -1,12 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { gymData } from '../../data/gymData';
-
-const breadcrumbs = [
-  { label: 'Home', href: '/' },
-  { label: 'Blog', href: '/blog' },
-];
 
 const upcomingArticles = [
   {
@@ -58,10 +52,10 @@ const upcomingArticles = [
   canonicalPath="/blog"
 >
   <!-- Main Container -->
-  <div class="relative min-h-[85vh] overflow-hidden pt-24 pb-20">
+  <div class="relative min-h-[90vh] overflow-hidden pt-28 sm:pt-32 lg:pt-36 pb-24">
     <!-- Ambient Background Lighting & Radial Accents -->
     <div
-      class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-[radial-gradient(ellipse_at_top,_rgba(229,25,36,0.18)_0%,_rgba(8,8,10,0)_70%)] pointer-events-none -z-10"
+      class="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[550px] bg-[radial-gradient(ellipse_at_top,_rgba(229,25,36,0.22)_0%,_rgba(8,8,10,0)_75%)] pointer-events-none -z-10"
       aria-hidden="true"
     ></div>
 
@@ -71,11 +65,8 @@ const upcomingArticles = [
     ></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Breadcrumb Navigation -->
-      <Breadcrumbs items={breadcrumbs} class="mb-8" />
-
       <!-- Hero Header Section -->
-      <div class="max-w-4xl mx-auto text-center pt-4 sm:pt-8 pb-12 sm:pb-16">
+      <div class="max-w-4xl mx-auto text-center pb-12 sm:pb-16">
         <!-- Live Status Badge -->
         <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-card/90 border border-border/80 shadow-inner mb-6 backdrop-blur-md">
           <span class="relative flex h-2 w-2">
