@@ -117,12 +117,11 @@ import Button from './Button.astro';
 </dialog>
 
 <script>
-  const modal = document.getElementById('lead-modal') as HTMLDialogElement | null;
-  const closeBtn = document.getElementById('close-lead-modal');
+  const getModal = () => document.getElementById('lead-modal') as HTMLDialogElement | null;
 
   // Open modal on global custom event
   window.addEventListener('open-lead-modal', () => {
-    modal?.showModal();
+    getModal()?.showModal();
   });
 
   // Open modal for elements with data-open-modal="lead-modal"
@@ -130,24 +129,43 @@ import Button from './Button.astro';
     const target = (e.target as HTMLElement).closest('[data-open-modal="lead-modal"]');
     if (target) {
       e.preventDefault();
-      modal?.showModal();
+      getModal()?.showModal();
     }
   });
 
-  closeBtn?.addEventListener('click', () => {
-    modal?.close();
-  });
+  const initLeadModal = () => {
+    const modal = getModal();
+    const closeBtn = document.getElementById('close-lead-modal');
 
-  // Close when clicking on backdrop
-  modal?.addEventListener('click', (e) => {
-    const rect = modal.getBoundingClientRect();
-    const isInDialog =
-      rect.top <= e.clientY &&
-      e.clientY <= rect.top + rect.height &&
-      rect.left <= e.clientX &&
-      e.clientX <= rect.left + rect.width;
-    if (!isInDialog) {
-      modal.close();
+    if (closeBtn && closeBtn.dataset.bound !== 'true') {
+      closeBtn.dataset.bound = 'true';
+      closeBtn.addEventListener('click', () => {
+        getModal()?.close();
+      });
     }
-  });
+
+    // Close when clicking on backdrop
+    if (modal && modal.dataset.bound !== 'true') {
+      modal.dataset.bound = 'true';
+      modal.addEventListener('click', (e) => {
+        const rect = modal.getBoundingClientRect();
+        const isInDialog =
+          rect.top <= e.clientY &&
+          e.clientY <= rect.top + rect.height &&
+          rect.left <= e.clientX &&
+          e.clientX <= rect.left + rect.width;
+        if (!isInDialog) {
+          modal.close();
+        }
+      });
+    }
+  };
+
+  document.addEventListener('astro:page-load', initLeadModal);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLeadModal, { once: true });
+  } else {
+    initLeadModal();
+  }
 </script>

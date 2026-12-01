@@ -284,15 +284,13 @@ const classesList = [
 </style>
 
 <script>
-  // 1. Header scroll handler: transparent to frosted glass after 24px of scroll
-  const header = document.getElementById('site-header');
-  const progressBar = document.getElementById('scroll-progress-bar');
-
   const onScroll = () => {
+    const header = document.getElementById('site-header');
+    const progressBar = document.getElementById('scroll-progress-bar');
     const scrollY = window.scrollY;
     header?.classList.toggle('is-scrolled', scrollY > 24);
 
-    // 2. Small JS fallback for scroll-progress bar if animation-timeline is unsupported
+    // Small JS fallback for scroll-progress bar if animation-timeline is unsupported
     if (progressBar && !CSS.supports('animation-timeline', 'scroll(root)')) {
       const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
       const progress = scrollHeight > 0 ? scrollY / scrollHeight : 0;
@@ -300,16 +298,9 @@ const classesList = [
     }
   };
 
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  // 3. Mobile Full-Screen Menu Sheet controls
-  const toggleBtn = document.getElementById('mobile-menu-toggle');
-  const closeBtn = document.getElementById('close-mobile-menu');
-  const sheet = document.getElementById('mobile-menu-sheet');
-  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
-
   const openSheet = () => {
+    const sheet = document.getElementById('mobile-menu-sheet');
+    const toggleBtn = document.getElementById('mobile-menu-toggle');
     sheet?.classList.remove('opacity-0', 'pointer-events-none');
     sheet?.classList.add('opacity-100', 'pointer-events-auto');
     sheet?.setAttribute('aria-hidden', 'false');
@@ -318,6 +309,8 @@ const classesList = [
   };
 
   const closeSheet = () => {
+    const sheet = document.getElementById('mobile-menu-sheet');
+    const toggleBtn = document.getElementById('mobile-menu-toggle');
     sheet?.classList.add('opacity-0', 'pointer-events-none');
     sheet?.classList.remove('opacity-100', 'pointer-events-auto');
     sheet?.setAttribute('aria-hidden', 'true');
@@ -325,10 +318,45 @@ const classesList = [
     document.body.style.overflow = '';
   };
 
-  toggleBtn?.addEventListener('click', openSheet);
-  closeBtn?.addEventListener('click', closeSheet);
+  const initHeader = () => {
+    onScroll();
 
-  mobileLinks.forEach((link) => {
-    link.addEventListener('click', closeSheet);
-  });
+    const toggleBtn = document.getElementById('mobile-menu-toggle');
+    const closeBtn = document.getElementById('close-mobile-menu');
+    const sheet = document.getElementById('mobile-menu-sheet');
+    const mobileLinks = document.querySelectorAll<HTMLElement>('.mobile-nav-link');
+
+    if (toggleBtn && toggleBtn.dataset.bound !== 'true') {
+      toggleBtn.dataset.bound = 'true';
+      toggleBtn.addEventListener('click', openSheet);
+    }
+
+    if (closeBtn && closeBtn.dataset.bound !== 'true') {
+      closeBtn.dataset.bound = 'true';
+      closeBtn.addEventListener('click', closeSheet);
+    }
+
+    mobileLinks.forEach((link) => {
+      if (link.dataset.bound !== 'true') {
+        link.dataset.bound = 'true';
+        link.addEventListener('click', closeSheet);
+      }
+    });
+
+    const modalTrigger = sheet?.querySelector<HTMLElement>('[data-open-modal="lead-modal"]');
+    if (modalTrigger && modalTrigger.dataset.bound !== 'true') {
+      modalTrigger.dataset.bound = 'true';
+      modalTrigger.addEventListener('click', closeSheet);
+    }
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  document.addEventListener('astro:page-load', initHeader);
+  document.addEventListener('astro:before-swap', closeSheet);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHeader, { once: true });
+  } else {
+    initHeader();
+  }
 </script>
